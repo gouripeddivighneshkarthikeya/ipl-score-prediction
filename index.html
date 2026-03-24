@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Score Predictor</title>
+    <meta name="description" content="Predict IPL first innings score with ML.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>IPL Score Predictor</h1>
+            <p>Leverage ML to predict the first innings score</p>
+        </header>
+
+        <main class="glass-panel">
+            <form id="prediction-form">
+                <div class="input-group">
+                    <label for="batting_team">Batting Team</label>
+                    <select id="batting_team" required>
+                        <option value="" disabled selected>Select Team</option>
+                        <option value="Chennai Super Kings">Chennai Super Kings</option>
+                        <option value="Delhi Daredevils">Delhi Daredevils</option>
+                        <option value="Kings XI Punjab">Kings XI Punjab</option>
+                        <option value="Kolkata Knight Riders">Kolkata Knight Riders</option>
+                        <option value="Mumbai Indians">Mumbai Indians</option>
+                        <option value="Rajasthan Royals">Rajasthan Royals</option>
+                        <option value="Royal Challengers Bangalore">Royal Challengers Bangalore</option>
+                        <option value="Sunrisers Hyderabad">Sunrisers Hyderabad</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="bowling_team">Bowling Team</label>
+                    <select id="bowling_team" required>
+                        <option value="" disabled selected>Select Team</option>
+                        <option value="Chennai Super Kings">Chennai Super Kings</option>
+                        <option value="Delhi Daredevils">Delhi Daredevils</option>
+                        <option value="Kings XI Punjab">Kings XI Punjab</option>
+                        <option value="Kolkata Knight Riders">Kolkata Knight Riders</option>
+                        <option value="Mumbai Indians">Mumbai Indians</option>
+                        <option value="Rajasthan Royals">Rajasthan Royals</option>
+                        <option value="Royal Challengers Bangalore">Royal Challengers Bangalore</option>
+                        <option value="Sunrisers Hyderabad">Sunrisers Hyderabad</option>
+                    </select>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="runs">Current Runs</label>
+                        <input type="number" id="runs" min="0" required placeholder="e.g. 120">
+                    </div>
+                    <div class="input-group">
+                        <label for="wickets">Wickets Fallen</label>
+                        <input type="number" id="wickets" min="0" max="10" required placeholder="e.g. 2">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="overs">Overs Completed</label>
+                        <input type="number" id="overs" min="5" max="20" step="0.1" required placeholder="e.g. 12.4">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="runs_last_5">Runs in Last 5 Overs</label>
+                        <input type="number" id="runs_last_5" min="0" required placeholder="e.g. 45">
+                    </div>
+                    <div class="input-group">
+                        <label for="wickets_last_5">Wickets in Last 5 Overs</label>
+                        <input type="number" id="wickets_last_5" min="0" max="10" required placeholder="e.g. 1">
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn">
+                    <span class="btn-text">Predict Score</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+
+            <div id="result-container" class="hidden">
+                <h2>Predicted Final Score</h2>
+                <div class="score-display">
+                    <span id="predicted-score">--</span>
+                </div>
+            </div>
+            <div id="error-container" class="hidden">
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
